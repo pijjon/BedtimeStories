@@ -9,10 +9,11 @@ import java.util.Scanner;
 import java.util.function.DoubleToIntFunction;
 
 public class BedtimeStories {
-    public static Scanner myScanner = new Scanner(System.in);
+    public static Scanner myScanner = new Scanner(System.in); // declare static scanner
 
     public static void main(String[] args) {
 
+        // prompt user for story file selection
         String story = askUserStr("""
                 What story would you like me to read?
                 
@@ -22,16 +23,21 @@ public class BedtimeStories {
                 mary_had_a_little_lamb.txt
                 """);
 
+        // invoke readStory and pass in the name of the story file
         readStory(story);
     }
 
+    // method to read story after being provided a file name
     public static void readStory(String story) {
+        // initialize BufferedReader in try with resources
         try (BufferedReader bufferedReader = new BufferedReader(new FileReader(story))) {
-            String fileLine;
+            String storyLine; // declare storyLine
 
-            int lineNum = 1;
-            while ((fileLine = bufferedReader.readLine()) != null) {
-                System.out.println(lineNum++ + ". " + fileLine);
+            int lineNum = 1; // counter for displaying line number
+
+            // display each line of the story
+            while ((storyLine = bufferedReader.readLine()) != null) {
+                System.out.println(lineNum++ + ". " + storyLine);
             }
         }
         catch (IOException e) {
@@ -40,6 +46,7 @@ public class BedtimeStories {
         }
     }
 
+    // method for prompting user for string input
     public static String askUserStr(String question) {
         while (true) { // keep trying until a nonempty response is provided
             System.out.println(question);
