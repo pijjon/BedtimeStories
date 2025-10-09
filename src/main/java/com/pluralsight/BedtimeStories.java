@@ -13,15 +13,29 @@ public class BedtimeStories {
 
     public static void main(String[] args) {
 
+        String story = askUserStr("""
+                What story would you like me to read?
+                
+                Type the file name of one of the following:
+                goldilocks.txt
+                hansel_and_gretel.txt
+                mary_had_a_little_lamb.txt
+                """);
+
+        readStory(story);
     }
 
     public static void readStory(String story) {
         try (BufferedReader bufferedReader = new BufferedReader(new FileReader(story))) {
             String fileLine;
+
+            int lineNum = 1;
             while ((fileLine = bufferedReader.readLine()) != null) {
-                System.out.println(fileLine);
+                System.out.println(lineNum++ + ". " + fileLine);
             }
-        } catch (IOException e) {
+        }
+        catch (IOException e) {
+            e.printStackTrace();
             System.out.println("Something went wrong when reading the file");
         }
     }
