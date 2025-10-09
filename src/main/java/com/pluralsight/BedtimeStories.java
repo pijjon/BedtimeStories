@@ -38,7 +38,8 @@ public class BedtimeStories {
                     System.out.println("Please provide a nonempty response");
                 }
             }
-            catch (IllegalStateException | NoSuchElementException) { // apparently best practice to catch these either if scanner is closed or if System.in is closed
+            catch (IllegalStateException | NoSuchElementException e) { // apparently best practice to catch these either if scanner is closed or if System.in is closed
+                e.printStackTrace();
                 System.out.println("Something went wrong!");
             }
         }
