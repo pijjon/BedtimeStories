@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.InputMismatchException;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 import java.util.function.DoubleToIntFunction;
 
@@ -16,24 +17,30 @@ public class BedtimeStories {
 
     public static void readStory(String story) {
         try (BufferedReader bufferedReader = new BufferedReader(new FileReader(story))) {
-
-        }
-        catch (IOException e) {
-
+            String fileLine;
+            while ((fileLine = bufferedReader.readLine()) != null) {
+                System.out.println(fileLine);
+            }
+        } catch (IOException e) {
+            System.out.println("Something went wrong when reading the file");
         }
     }
 
     public static String askUserStr(String question) {
-        String output = null;
-        try {
+        while (true) { // keep trying until a nonempty response is provided
             System.out.println(question);
-            output = myScanner.nextLine();
-        } catch (InputMismatchException e) {
-            System.out.println("Wrong input!");
-            e.printStackTrace();
-        } catch (Exception e) {
-            System.out.println("Something went wrong");
+            try {
+                String response = myScanner.nextLine().trim();
+                if (!response.isEmpty()) {
+                    return response;
+                }
+                else {
+                    System.out.println("Please provide a nonempty response");
+                }
+            }
+            catch (IllegalStateException | NoSuchElementException) { // apparently best practice to catch these either if scanner is closed or if System.in is closed
+                System.out.println("Something went wrong!");
+            }
         }
-        return output;
     }
 }
